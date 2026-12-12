@@ -154,7 +154,7 @@ footer { font-size: 12px; color: var(--muted); }
     <div class="dash-frame"><iframe id="dash" title="Wave Culture Media center dashboard" data-src="/" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
   </div>
 
-  <footer>All shoots are all-day. Times shown in Eastern time (Detroit).</footer>
+  <footer>All shoots are all-day; multi-day shoots show their first day. Times shown in Eastern time (Detroit).</footer>
 </div>
 
 <script>
@@ -163,7 +163,8 @@ let SHOOTS = [
   { date: "2026-11-20", show: "Drink or Drop", detail: "Season 2" },
   { date: "2026-12-19", show: "True Colors", detail: "Season 6" },
   { date: "2026-12-20", show: "Drink or Drop", detail: "Christmas Special" },
-  { date: "2027-02-22", show: "Wave Culture Interview Series", detail: "Season 3 Recording: Episodes 6, 7 & 8", url: "media/interview-series-s3/" }
+  { date: "2027-02-22", show: "Wave Culture Interview Series", detail: "Season 3 Recording: Episodes 6, 7 & 8", url: "media/interview-series-s3/" },
+  { date: "2027-05-28", end: "2027-05-30", show: "Wave Culture Interview Series", detail: "Season 3 Miami: Episodes 12–17", url: "media/interview-series-s3/" }
 ];
 
 function todayISO() {
@@ -178,15 +179,15 @@ const fmt = (iso, o) => asDate(iso).toLocaleDateString("en-US", { timeZone: "UTC
 function render() {
   const today = todayISO();
   const sorted = [...SHOOTS].sort((a, b) => a.date.localeCompare(b.date));
-  const next = sorted.find(s => s.date >= today);
+  const next = sorted.find(s => (s.end || s.date) >= today);
 
   const box = document.getElementById("next");
   if (next) {
-    const n = daysBetween(today, next.date);
+    const n = Math.max(0, daysBetween(today, next.date));
     box.hidden = false;
     document.getElementById("next-label").textContent = n === 0 ? "Shooting today" : "Next shoot";
     document.getElementById("next-what").textContent = `${next.show}: ${next.detail}`;
-    document.getElementById("next-when").textContent = fmt(next.date, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+    document.getElementById("next-when").textContent = fmt(next.date, { weekday: "long", month: "long", day: "numeric", year: "numeric" }) + (next.end ? ` to ${fmt(next.end, { weekday: "long", month: "long", day: "numeric" })}` : "");
     document.getElementById("next-days").textContent = n === 0 ? "Today" : n;
     document.getElementById("next-unit").textContent = n === 0 ? "" : (n === 1 ? "day" : "days");
   } else box.hidden = true;
@@ -210,8 +211,9 @@ function render() {
       const li = document.createElement("li");
       const d = daysBetween(today, s.date);
       let state = "Upcoming";
-      if (d < 0) { li.className = "is-past"; state = "Done"; }
-      else if (d === 0) { li.className = "is-today"; state = "Today"; }
+      const dEnd = s.end ? daysBetween(today, s.end) : d;
+      if (dEnd < 0) { li.className = "is-past"; state = "Done"; }
+      else if (d <= 0) { li.className = "is-today"; state = "Today"; }
       else if (s === next) { li.className = "is-next"; state = `In ${d} day${d === 1 ? "" : "s"}`; }
       else state = `In ${d} days`;
       li.innerHTML = `<div class="date"><span class="d"></span><span class="w"></span></div>
@@ -224,7 +226,7 @@ function render() {
         if (/^https?:/.test(s.url)) { a.target = "_blank"; a.rel = "noopener"; }
         li.querySelector(".t").append(a);
       } else li.querySelector(".t").textContent = s.show;
-      li.querySelector(".s").textContent = s.detail;
+      li.querySelector(".s").textContent = s.end ? `${s.detail} · ${fmt(s.date, { month: "short", day: "numeric" })}–${fmt(s.end, s.end.slice(5,7) === s.date.slice(5,7) ? { day: "numeric" } : { month: "short", day: "numeric" })}` : s.detail;
       li.querySelector(".pill").textContent = state;
       ol.append(li);
     }
@@ -248,7 +250,7 @@ render();
 fetch("events.json", { cache: "no-store" }).then(r => r.json()).then(cal => {
   SHOOTS = cal.events.filter(e => e.date).map(e => {
     const m = e.title.replace(/^Shoot:\s*/, "").split(/\s+—\s+/);
-    return { date: e.date, show: m[0], detail: m.slice(1).join(" — "), url: e.url };
+    return { date: e.date, show: m[0], detail: m.slice(1).join(" — "), url: e.url, end: e.end_date };
   });
   render();
 }).catch(() => {});
