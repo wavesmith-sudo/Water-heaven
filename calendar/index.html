@@ -82,6 +82,9 @@ a.card:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 .dash-frame { width: 100%; max-width: 100%; aspect-ratio: 16 / 9; min-height: 320px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #000; }
 .dash-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 .card.soon { opacity: .7; border-style: dashed; }
+.show .t a { color: inherit; text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.show .t a:hover { color: var(--wave); }
+.show .t a:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: 3px; }
 li.is-past .t { text-decoration: line-through; text-decoration-thickness: 1px; }
 .sub { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; gap: 14px; }
 .sub p { margin: 0; color: var(--muted); max-width: 60ch; }
@@ -159,7 +162,8 @@ const FEED = new URL("production.ics", location.href).href;
 let SHOOTS = [
   { date: "2026-11-20", show: "Drink or Drop", detail: "Season 2" },
   { date: "2026-12-19", show: "True Colors", detail: "Season 6" },
-  { date: "2026-12-20", show: "Drink or Drop", detail: "Christmas Special" }
+  { date: "2026-12-20", show: "Drink or Drop", detail: "Christmas Special" },
+  { date: "2028-02-22", show: "Wave Culture Interview Series", detail: "Season 3 Recording", url: "media/wave-culture-tv/" }
 ];
 
 function todayISO() {
@@ -214,7 +218,12 @@ function render() {
         <div class="show"><div class="t"></div><div class="s"></div></div><span class="pill"></span>`;
       li.querySelector(".d").textContent = fmt(s.date, { day: "numeric" });
       li.querySelector(".w").textContent = fmt(s.date, { weekday: "short" });
-      li.querySelector(".t").textContent = s.show;
+      if (s.url) {
+        const a = document.createElement("a");
+        a.href = s.url; a.textContent = s.show;
+        if (/^https?:/.test(s.url)) { a.target = "_blank"; a.rel = "noopener"; }
+        li.querySelector(".t").append(a);
+      } else li.querySelector(".t").textContent = s.show;
       li.querySelector(".s").textContent = s.detail;
       li.querySelector(".pill").textContent = state;
       ol.append(li);
@@ -239,7 +248,7 @@ render();
 fetch("events.json", { cache: "no-store" }).then(r => r.json()).then(cal => {
   SHOOTS = cal.events.filter(e => e.date).map(e => {
     const m = e.title.replace(/^Shoot:\s*/, "").split(/\s+—\s+/);
-    return { date: e.date, show: m[0], detail: m.slice(1).join(" — ") };
+    return { date: e.date, show: m[0], detail: m.slice(1).join(" — "), url: e.url };
   });
   render();
 }).catch(() => {});

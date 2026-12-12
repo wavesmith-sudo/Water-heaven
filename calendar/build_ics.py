@@ -3,9 +3,9 @@
 
 Event fields: id (stable, required), title, date (YYYY-MM-DD, all-day) or
 start/end (YYYY-MM-DDTHH:MM, local to "timezone"), optional end_date,
-location, description.
+location, description, url (absolute, or relative to the top-level "site").
 """
-import json, pathlib, datetime as dt
+import json, pathlib, datetime as dt, urllib.parse
 
 HERE = pathlib.Path(__file__).parent
 
@@ -42,6 +42,8 @@ def main():
         for k, p in (("location", "LOCATION"), ("description", "DESCRIPTION")):
             if e.get(k):
                 L.append(f"{p}:{esc(e[k])}")
+        if e.get("url"):
+            L.append(f"URL:{urllib.parse.urljoin(cal.get('site', ''), e['url'])}")
         L.append("END:VEVENT")
     L.append("END:VCALENDAR")
     (HERE / "production.ics").write_bytes(("\r\n".join(fold(x) for x in L) + "\r\n").encode())
