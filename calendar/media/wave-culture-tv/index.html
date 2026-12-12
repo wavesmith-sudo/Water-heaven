@@ -6,7 +6,7 @@
 <title>Wave Culture TV on YouTube</title>
 <meta name="description" content="Wave Culture TV: an independent media network based in Detroit, MI. Watch and subscribe on YouTube.">
 <meta property="og:title" content="Wave Culture TV on YouTube">
-<meta property="og:description" content="An independent media network based in Detroit, MI. Interview Series Season 3, Episodes 6–8, record Feb 22, 2028.">
+<meta property="og:description" content="An independent media network based in Detroit, MI. Interview Series Season 3, Episodes 6–8, record Feb 22, 2027.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap">
 <style>
 *{box-sizing:border-box}
@@ -102,8 +102,8 @@ footer { font-size: 12px; color: var(--muted); }
           <div class="k">Recording day</div>
           <h3>Wave Culture Interview Series: Season 3</h3>
           <p class="eps">Episodes 6, 7 &amp; 8</p>
-          <p class="when">Tuesday, February 22, 2028</p>
-          <p>Episodes 6, 7 and 8 of Season 3 record in February 2028. Subscribe so you catch it when it lands on the channel.</p>
+          <p class="when">Monday, February 22, 2027</p>
+          <p>Episodes 6, 7 and 8 of Season 3 record in February 2027. Subscribe so you catch it when it lands on the channel.</p>
         </div>
         <div class="count" id="count"><b id="days">–</b><span id="unit">days to go</span></div>
         <div class="links">
@@ -137,7 +137,7 @@ ics.href = new URL(ics.getAttribute("href"), location.href).href.replace(/^https
 const p = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Detroit", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
 const g = t => p.find(x => x.type === t).value;
 const today = new Date(`${g("year")}-${g("month")}-${g("day")}T12:00:00Z`);
-const n = Math.round((new Date("2028-02-22T12:00:00Z") - today) / 86400000);
+const n = Math.round((new Date("2027-02-22T12:00:00Z") - today) / 86400000);
 const days = document.getElementById("days"), unit = document.getElementById("unit");
 if (n > 0) { days.textContent = n.toLocaleString("en-US"); unit.textContent = n === 1 ? "day to go" : "days to go"; }
 else if (n === 0) { days.textContent = "Today"; unit.textContent = "recording"; }
