@@ -2,8 +2,14 @@
   "links": [
     {
       "kind": "Wave Culture TV",
-      "title": "Wave Culture Interview Series",
-      "subtitle": "Season 3, Episodes 6–8 record Feb 22, 2027 · Watch on YouTube",
+      "title": "Interview Series — Season 3",
+      "subtitle": "Episodes 6–11 · Eps 6–8 record Feb 22, 2027",
+      "url": "media/interview-series-s3/"
+    },
+    {
+      "kind": "Wave Culture TV",
+      "title": "Wave Culture TV on YouTube",
+      "subtitle": "@waveculturetv1",
       "url": "media/wave-culture-tv/"
     },
     {
