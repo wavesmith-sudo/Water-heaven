@@ -9,28 +9,28 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:shoot-2026-11-20-drink-or-drop-s2@wave-culture-media
-DTSTAMP:20261212T065903Z
+DTSTAMP:20261212T065911Z
 SUMMARY:Shoot: Drink or Drop — Season 2
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 END:VEVENT
 BEGIN:VEVENT
 UID:shoot-2026-12-19-true-colors-s6@wave-culture-media
-DTSTAMP:20261212T065903Z
+DTSTAMP:20261212T065911Z
 SUMMARY:Shoot: True Colors — Season 6
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 END:VEVENT
 BEGIN:VEVENT
 UID:shoot-2026-12-20-drink-or-drop-xmas@wave-culture-media
-DTSTAMP:20261212T065903Z
+DTSTAMP:20261212T065911Z
 SUMMARY:Shoot: Drink or Drop — Christmas Special
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 END:VEVENT
 BEGIN:VEVENT
 UID:shoot-2027-02-22-interview-series-s3@wave-culture-media
-DTSTAMP:20261212T065903Z
+DTSTAMP:20261212T065911Z
 SUMMARY:Shoot: Wave Culture Interview Series — Season 3 Recording: Episod
  es 6\, 7 & 8
 DTSTART;VALUE=DATE:20270222
@@ -42,7 +42,7 @@ URL:https://retro-arcade-preview.pages.dev/schedule/media/interview-series-
 END:VEVENT
 BEGIN:VEVENT
 UID:shoot-2027-04-06-interview-series-s3@wave-culture-media
-DTSTAMP:20261212T065903Z
+DTSTAMP:20261212T065911Z
 SUMMARY:Shoot: Wave Culture Interview Series — Season 3 Recording: Episod
  es 9\, 10 & 11
 DTSTART;VALUE=DATE:20270406
@@ -54,7 +54,7 @@ URL:https://retro-arcade-preview.pages.dev/schedule/media/interview-series-
 END:VEVENT
 BEGIN:VEVENT
 UID:shoot-2027-05-28-interview-series-s3-miami@wave-culture-media
-DTSTAMP:20261212T065903Z
+DTSTAMP:20261212T065911Z
 SUMMARY:Shoot: Wave Culture Interview Series — Season 3 Miami: Episodes 1
  2–17
 DTSTART;VALUE=DATE:20270528
