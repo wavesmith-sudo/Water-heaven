@@ -2,7 +2,9 @@
 #include "managedservice.h"
 #include "servicelist.h"
 
+#include <QDir>
 #include <QFile>
+#include <QUrl>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -155,6 +157,14 @@ private slots:
         QCOMPARE(changed.count(), 1);
         QCOMPARE(list.services().size(), 2);
         QTRY_COMPARE(list.find(QStringLiteral("two"))->state(), QStringLiteral("missing"));
+
+        // Picking a folder in the UI rewrites that one field and reloads.
+        QDir().mkpath(dir.filePath("clipper"));
+        QVERIFY(list.setServiceField("two", "directory", QUrl::fromLocalFile(dir.filePath("clipper")).toString()));
+        QVERIFY(!list.setServiceField("nobody", "directory", "x"));
+        QTRY_COMPARE(list.find(QStringLiteral("two"))->target(),
+                     QDir::toNativeSeparators(dir.filePath("clipper")));
+        QCOMPARE(list.find(QStringLiteral("one"))->name(), QStringLiteral("One"));
 
         QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate));
         f.write("{ \"services\": [ oops ");

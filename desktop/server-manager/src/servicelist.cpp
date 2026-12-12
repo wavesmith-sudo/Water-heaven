@@ -9,6 +9,8 @@
 #include <QProcess>
 #include <QSaveFile>
 #include <QStandardPaths>
+#include <QTimer>
+#include <QUrl>
 
 ServiceList::ServiceList(QNetworkAccessManager *nam, const QString &configPath, QObject *parent)
     : QObject(parent), m_nam(nam), m_path(configPath.isEmpty() ? defaultConfigPath() : configPath)
@@ -58,10 +60,17 @@ QJsonArray ServiceList::defaultServices()
 #endif
     list.append(jf);
 
+    // Clipper (Wave Culture Creator Studio) runs with docker compose. On Windows it is
+    // always listed; if the folder is elsewhere the card offers "Choose folder".
     const QString clipper = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation)
                             + QStringLiteral("/GitHub/clipper");
-    if (QFileInfo::exists(clipper + QStringLiteral("/docker-compose.yml"))
-        || QFileInfo::exists(clipper + QStringLiteral("/compose.yaml"))) {
+#ifdef Q_OS_WIN
+    const bool addClipper = true;
+#else
+    const bool addClipper = QFileInfo::exists(clipper + QStringLiteral("/docker-compose.yml"))
+                            || QFileInfo::exists(clipper + QStringLiteral("/compose.yaml"));
+#endif
+    if (addClipper) {
         list.append(QJsonObject{{"id", "clipper"},
                                 {"name", "Clipper"},
                                 {"kind", "docker-compose"},
@@ -132,4 +141,38 @@ void ServiceList::refreshAll()
 void ServiceList::setPollInterval(int ms)
 {
     m_poll.start(ms);
+}
+
+bool ServiceList::setServiceField(const QString &id, const QString &key, const QString &value)
+{
+    QFile f(m_path);
+    if (!f.open(QIODevice::ReadOnly))
+        return false;
+    QJsonObject root = QJsonDocument::fromJson(f.readAll()).object();
+    f.close();
+    QString v = value;
+    if (v.startsWith(QLatin1String("file:")))
+        v = QUrl(v).toLocalFile();
+    QJsonArray list = root.value(QStringLiteral("services")).toArray();
+    bool found = false;
+    for (int i = 0; i < list.size(); ++i) {
+        QJsonObject o = list.at(i).toObject();
+        if (o.value(QStringLiteral("id")).toString() == id) {
+            o.insert(key, v);
+            list[i] = o;
+            found = true;
+        }
+    }
+    if (!found)
+        return false;
+    root.insert(QStringLiteral("services"), list);
+    QSaveFile out(m_path);
+    if (!out.open(QIODevice::WriteOnly))
+        return false;
+    out.write(QJsonDocument(root).toJson());
+    if (!out.commit())
+        return false;
+    // Reload after the caller (often a QML handler on the old service's card) returns.
+    QTimer::singleShot(0, this, &ServiceList::reload);
+    return true;
 }

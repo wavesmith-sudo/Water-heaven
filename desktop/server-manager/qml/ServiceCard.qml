@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Dialogs
 import "Theme.js" as T
 
 Panel {
@@ -50,9 +51,20 @@ Panel {
                 onClicked: confirmStop.open()
             }
             Item { Layout.fillWidth: true }
-            ActionButton { text: "Logs"; visible: svc.hasLogs(); onClicked: card.showLogs(svc) }
+            ActionButton {
+                text: "Choose folder"; visible: svc.kind === "docker-compose"
+                primary: svc.state === "missing"
+                onClicked: folderPicker.open()
+            }
+            ActionButton { text: "Logs"; visible: svc.hasLogs() && svc.state !== "missing"; onClicked: card.showLogs(svc) }
             ActionButton { text: "Open"; visible: svc.openUrl !== ""; onClicked: Qt.openUrlExternally(svc.openUrl) }
         }
+    }
+
+    FolderDialog {
+        id: folderPicker
+        title: "Choose the " + svc.name + " folder (the one with docker-compose.yml)"
+        onAccepted: services.setServiceField(svc.serviceId, "directory", selectedFolder.toString())
     }
 
     ConfirmDialog {

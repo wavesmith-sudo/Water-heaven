@@ -49,9 +49,13 @@ files next to the exe.
    "Server Manager"), paste it and press **Check and save**. The key is only stored if
    Jellyfin accepts it. On Windows it is encrypted for your Windows account (DPAPI);
    on Linux and Mac it sits in the app's settings file, readable only by your user.
-2. **Overview**: check the services. On first run the app writes a services file with
-   Jellyfin (and Clipper, if `Documents\GitHub\clipper` exists). Edit it from
-   **Settings > Services file > Open file**, then press **Reload**.
+2. **Overview**: check the services. On first run on Windows the app writes a services
+   file with **Jellyfin** (as the `JellyfinServer` Windows service, or the Jellyfin tray
+   app if no service is installed) and **Clipper** (Docker Compose in
+   `Documents\GitHub\clipper`). If Clipper lives somewhere else, its card says
+   "Not found": press **Choose folder** and pick the folder with `docker-compose.yml`.
+   Docker Desktop has to be running for Clipper's status and buttons to work.
+   Anything else is edited in **Settings > Services file > Open file**, then **Reload**.
 
 Starting or stopping a **Windows service** needs admin rights, so Windows shows one
 admin (UAC) prompt each time. Restarting Jellyfin from the Jellyfin panel goes through

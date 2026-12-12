@@ -24,6 +24,9 @@ public:
 
     Q_INVOKABLE void reload();
     Q_INVOKABLE void refreshAll();
+    // Changes one field of one entry in services.json, then reloads. Accepts file:// URLs
+    // for paths (from folder pickers).
+    Q_INVOKABLE bool setServiceField(const QString &id, const QString &key, const QString &value);
     void setPollInterval(int ms);
 
     static QString defaultConfigPath();

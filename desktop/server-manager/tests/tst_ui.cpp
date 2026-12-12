@@ -59,7 +59,9 @@ private slots:
                         {"startCommand", QJsonArray{"touch", flag}},
                         {"stopCommand", QJsonArray{"rm", "-f", flag}},
                         {"logsCommand", QJsonArray{"echo", "clipper log line"}},
-                        {"openUrl", "http://localhost:5173"}}}}}).toJson());
+                        {"openUrl", "http://localhost:5173"}},
+            QJsonObject{{"id", "elsewhere"}, {"name", "Compose app"}, {"kind", "docker-compose"},
+                        {"directory", tmp.filePath("not-there")}}}}}).toJson());
         cfg.close();
 
         QNetworkAccessManager nam;
