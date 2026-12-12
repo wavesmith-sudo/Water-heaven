@@ -1,0 +1,58 @@
+name: Server Manager
+on:
+  push:
+    branches: [main]
+    paths: ['desktop/server-manager/**', '.github/workflows/server-manager.yml']
+  pull_request:
+    paths: ['desktop/server-manager/**', '.github/workflows/server-manager.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt 6
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake g++ libgl-dev \
+            qt6-base-dev qt6-declarative-dev qt6-qpa-plugins \
+            qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-templates \
+            qml6-module-qtquick-layouts qml6-module-qtquick-window qml6-module-qtqml-workerscript \
+            qml6-module-qtquick-dialogs qml6-module-qt-labs-folderlistmodel
+      - name: Build and test
+        working-directory: desktop/server-manager
+        run: |
+          cmake -S . -B build -DSERVER_MANAGER_BUILD_TESTS=ON
+          cmake --build build -j4
+          ctest --test-dir build --output-on-failure
+
+  windows-build:
+    # Produces a ready-to-run zip (WaveServerManager.exe plus the Qt files it needs).
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.*'
+          arch: win64_msvc2022_64
+          cache: true
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Build
+        working-directory: desktop/server-manager
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build
+      - name: Package
+        working-directory: desktop/server-manager
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/WaveServerManager | Out-Null
+          Copy-Item build/WaveServerManager.exe dist/WaveServerManager/
+          windeployqt --release --qmldir qml --no-translations dist/WaveServerManager/WaveServerManager.exe
+          Copy-Item README.md dist/WaveServerManager/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WaveServerManager-windows
+          path: desktop/server-manager/dist/WaveServerManager

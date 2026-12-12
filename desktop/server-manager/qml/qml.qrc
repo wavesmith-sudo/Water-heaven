@@ -1,0 +1,24 @@
+<RCC>
+    <qresource prefix="/qml">
+        <file>Main.qml</file>
+        <file>Theme.js</file>
+        <file>Panel.qml</file>
+        <file>Heading.qml</file>
+        <file>Label2.qml</file>
+        <file>ActionButton.qml</file>
+        <file>StatusDot.qml</file>
+        <file>NavButton.qml</file>
+        <file>ServiceCard.qml</file>
+        <file>ConfirmDialog.qml</file>
+        <file>Pill.qml</file>
+        <file>DiskBar.qml</file>
+        <file>NeedsKey.qml</file>
+        <file>Field.qml</file>
+        <file>Toggle.qml</file>
+        <file>OverviewPage.qml</file>
+        <file>StreamingPage.qml</file>
+        <file>LibrariesPage.qml</file>
+        <file>LogsPage.qml</file>
+        <file>SettingsPage.qml</file>
+    </qresource>
+</RCC>
